@@ -20,9 +20,6 @@ concurrency:
 jobs:
   construire:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,10 +36,21 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data/textes.json
           git diff --cached --quiet || git commit -m "Textes des pages mis à jour"
-          git push
+          git pull --rebase --autostash || true
+          git push || echo "Textes non enregistrés cette fois (ils seront refaits la prochaine fois)"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
+  # Mise en ligne dans une étape séparée : GitHub a parfois besoin de quelques
+  # secondes pour retrouver le site fabriqué juste avant.
+  mettre-en-ligne:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
       - id: deploiement
         uses: actions/deploy-pages@v4
