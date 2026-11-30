@@ -1013,6 +1013,16 @@
   "secours": false,
   "version": 1
  },
+ "/tjm/direction-generale/secteur-aeronautique/": {
+  "date": "2026-11-30",
+  "n": 5,
+  "paragraphes": [
+   "Le taux journalier moyen pour les missions de manager de transition et direction générale en aéronautique s'établit à 581 € HT par jour. Ces mandats, concentrés en région parisienne et dans le nord de la France, couvrent des postes variés : directeur de site industriel, responsable centre de service, directeur de business unit ou encore DAF. Les durées de mission sont majoritairement longues, dépassant six mois, avec un besoin marqué de présence physique sur site dans 80 % des cas.",
+   "Les tarifs observés fluctuent entre 426 et 1 058 € HT quotidiens selon les profils et contextes de mission. Le format présentiel, particulièrement dominant pour ce type de responsabilités stratégiques, caractérise la majorité des engagements. Les missions font appel à des niveaux de séniorité élevés et impliquent des responsabilités d'encadrement ou de transformation organisationnelle, ce qui explique la variabilité des tarifs autour de la médiane observée."
+  ],
+  "secours": false,
+  "version": 1
+ },
  "/tjm/direction-generale/secteur-agroalimentaire/": {
   "date": "2026-11-25",
   "n": 5,
