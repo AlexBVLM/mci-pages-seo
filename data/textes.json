@@ -1483,6 +1483,16 @@
   "secours": false,
   "version": 1
  },
+ "/tjm/gestion-de-projet-pilotage-pmo/secteur-medias/": {
+  "date": "2026-12-07",
+  "n": 5,
+  "paragraphes": [
+   "Le marché demande des chefs de projet et responsables PMO dans le secteur médias, principalement en région parisienne. Ces professionnels interviennent sur des missions variées : gestion de projets numériques transversaux, coordination de contenus événementiels, pilotage de projets digitaux ou de streaming. Le taux journalier médian observé s'établit à 472 € HT, avec huit missions sur dix comprises entre 463 et 817 € HT par jour.",
+   "Les engagements se structurent généralement sur six mois, période la plus fréquente, ou douze mois. Le télétravail représente un élément significatif de ces missions, oscillant entre un et deux jours par semaine, permettant une présence régulière sur site. La variabilité des tarifs reflète les différentes natures de projets : les missions liées à l'intelligence artificielle ou les directions de projet affichent des rémunérations en haut de fourchette, tandis que d'autres facteurs comme la complexité du périmètre ou l'expérience requise influencent également la fixation du TJM."
+  ],
+  "secours": false,
+  "version": 1
+ },
  "/tjm/gestion-de-projet-pilotage-pmo/secteur-mode-luxe/": {
   "date": "2026-11-25",
   "n": 5,
