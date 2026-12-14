@@ -1370,6 +1370,16 @@
   "secours": false,
   "version": 1
  },
+ "/tjm/gestion-de-projet-pilotage-pmo/orleans/": {
+  "date": "2026-12-14",
+  "n": 5,
+  "paragraphes": [
+   "Le marché des missions de chef de projet et PMO à Orléans affiche un taux journalier médian de 499 € HT. Ces missions mobilisent principalement des secteurs variés : industrie, BTP, aéronautique et banque. Les entreprises recherchent des profils capables de gérer des projets d'industrialisation, de production ou de maîtrise d'ouvrages techniques, avec des responsabilités couvrant la planification, le suivi de structures métalliques ou des domaines électrique et électronique.",
+   "Les engagements proposés s'étendent généralement entre 6 et 12 mois et privilégient une présence physique. La rémunération varie entre 381 et 559 € HT par jour selon les missions. Cette amplitude reflète les différences de complexité, de secteur d'activité et de niveau d'expertise requis. Les projets d'industrialisation et de production IT tendent à mobiliser des expériences plus confirmées, ce qui explique les écarts tarifaires observés sur ce segment."
+  ],
+  "secours": false,
+  "version": 1
+ },
  "/tjm/gestion-de-projet-pilotage-pmo/paris/": {
   "date": "2026-11-25",
   "n": 378,
@@ -1428,6 +1438,17 @@
   "paragraphes": [
    "Le TJM médian pour un chef de projet ou un expert PMO en banque s'établit à 600 € HT par jour. Huit missions sur dix se situent entre 518 et 810 €, reflétant une certaine variabilité selon les profils et contextes. Les missions concernent exclusivement le secteur bancaire et couvrent des domaines variés : transformation opérationnelle, projets digitaux, conformité réglementaire, gestion de données ou modernisation de processus front-back office.",
    "Ces tarifs s'observent principalement en Île-de-France (159 missions), avec quelques opportunités en région (Lille, Luxembourg, Bruxelles). Les engagements durent généralement 6 ou 12 mois. Le télétravail prédomine avec 2 jours par semaine en présentiel pour la majorité des missions. Les profils seniors et les missions complexes (migration de données, conformité FINREP, gestion de programme) structurent l'offre du marché observé."
+  ],
+  "secours": false,
+  "version": 1
+ },
+ "/tjm/gestion-de-projet-pilotage-pmo/secteur-btp/": {
+  "date": "2026-12-14",
+  "n": 5,
+  "paragraphes": [
+   "# TJM Freelance Chef de Projet / PMO en BTP",
+   "Sur la plateforme Mon Consultant Indépendant, les missions de chef de projet et PMO dans le secteur du BTP affichent un TJM médian de 563 € HT. Huit missions sur dix sont facturées entre 436 et 570 €. Ces postes couvrent des domaines variés : conduite de projets nucléaires, gestion d'exploitation, intégration d'ERP ou coordination technique. La majorité des missions se concentrent en Île-de-France, avec une présence ponctuelle en région Centre.",
+   "Le format de ces missions influence le tarif pratiqué. Les engagements de six mois constituent la durée prédominante, tandis que les missions annuelles restent minoritaires. Concernant l'organisation du travail, le présentiel intégral domine, bien que certaines missions proposent deux jours de télétravail hebdomadaires. Ces éléments, associés au niveau d'expérience requis, expliquent les variations tarifaires observées sur cette spécialité."
   ],
   "secours": false,
   "version": 1
@@ -1826,6 +1847,16 @@
   "paragraphes": [
    "Les missions de consultant qualité en agroalimentaire affichent un taux journalier moyen de 568 € HT, avec huit missions sur dix comprises entre 440 et 708 €. Ces postes concernent exclusivement le secteur agroalimentaire et la restauration commerciale, couvrant des fonctions variées : manager qualité, responsable qualité produits frais, ingénieur qualité ou responsable QHSE. Les missions s'exercent principalement en Île-de-France, complétées par des missions dans les régions lyonnaise, annemassienne et strasbourgeoise.",
    "Le format des missions influence notablement le tarif pratiqué. Les engagements s'étalent généralement sur six mois, parfois trois mois ou plus rarement neuf mois. Le présentiel domine largement, avec six missions entièrement sur site, tandis que deux missions proposent deux jours de télétravail hebdomadaire. La séniorité des postes, variant entre responsable et directeur, détermine également les variations tarifaires observées au sein de la fourchette."
+  ],
+  "secours": false,
+  "version": 1
+ },
+ "/tjm/management-qualite-normes-iso/secteur-industrie/": {
+  "date": "2026-12-14",
+  "n": 5,
+  "paragraphes": [
+   "Le marché des consultants indépendants en qualité pour le secteur industrie affiche un taux journalier médian de 545 € HT. Les missions couvrent des domaines variés : responsabilités qualité transversales, animation qualité sur des domaines spécialisés comme l'électronique et l'IoT, ou encore mise en place de normes ISO 9001. Les interventions s'étendent généralement de deux à trois mois, avec quelques missions s'inscrivant dans une durée annuelle.",
+   "Le TJM varie principalement selon l'expertise et la certification apportée. Les postes d'expert IRCA ISO 9001 ou de responsable QHSE, requérant des qualifications spécifiques, se situent aux extrémités supérieures de la fourchette. Les missions s'effectuent majoritairement en présentiel intégral, avec peu de télétravail. L'implantation géographique reste concentrée en Île-de-France et dans le Grand Est, notamment Strasbourg. Les tarifs observés s'échelonnent entre 354 et 674 € HT pour 80 % des missions."
   ],
   "secours": false,
   "version": 1
@@ -2327,6 +2358,16 @@
   "paragraphes": [
    "Les consultants en stratégie opérant à Paris et en région parisienne facturent un taux journalier médian de 909 € HT. Sur la base de 16 missions analysées, huit missions sur dix se situent entre 588 et 1 090 €. Ces missions couvrent principalement l'industrie et l'assurance, auxquelles s'ajoutent les secteurs de la santé-pharmaceutique, des services financiers, de la banque et des télécommunications. Les intitulés récents témoignent de la diversité des demandes : diagnostic organisationnel, stratégie produit, négociations financières ou expertise sectorielle spécialisée.",
    "Le tarif varie selon plusieurs facteurs. Les missions d'expertise senior, notamment celles exigeant une spécialisation sectorielle ou linguistique, figurent parmi les mieux rémunérées. La durée des missions, oscillant entre une semaine et six mois, influence également le TJM. Le télétravail aménageable reste le format le plus courant, bien que certaines missions proposent 100 % de télétravail ou deux jours par semaine sur site. Les durées intermédiaires de trois à six mois constituent la majorité des engagements."
+  ],
+  "secours": false,
+  "version": 1
+ },
+ "/tjm/strategie/secteur-industrie/": {
+  "date": "2026-12-14",
+  "n": 5,
+  "paragraphes": [
+   "Les missions de consultant en stratégie dans le secteur industriel affichent un taux journalier médian de 727 € HT. Sur la plateforme, huit missions sur dix se situent entre 501 et 998 € par jour. Ces interventions se concentrent en région parisienne et portent sur des enjeux variés : optimisation de l'offre produit, repositionnement de gammes, diagnostic organisationnel ou standardisation de lignes de production. Elles s'adressent majoritairement à des entreprises industrielles ayant besoin d'expertise stratégique pointue.",
+   "La durée des missions influence significativement le tarif pratiqué. Les engagements les plus longs, de six à neuf mois, permettent généralement des taux plus élevés, tandis que les missions courtes d'un mois restent moins bien rémunérées. Le format de travail varie : certaines missions exigent une présence à temps plein, d'autres offrent une flexibilité avec télétravail aménageable. La séniorité demandée et la spécialisation du consultant, notamment en langues étrangères ou en transformation industrielle, constituent également des facteurs de variation du TJM."
   ],
   "secours": false,
   "version": 1
