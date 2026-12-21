@@ -1085,6 +1085,17 @@
   "secours": false,
   "version": 1
  },
+ "/tjm/droit/secteur-industrie/": {
+  "date": "2026-12-21",
+  "n": 5,
+  "paragraphes": [
+   "# TJM freelance juriste - Secteur industrie",
+   "Le marché des missions juridiques dans le secteur industriel se situe à un taux journalier médian de 545 € HT. Sur la base des missions enregistrées, huit missions sur dix se concentrent entre 499 et 735 € HT par jour. Les profils recherchés couvrent des domaines variés : droit des sociétés, droit fiscal international, droit du travail et santé-sécurité. Ces missions sont proposées en région parisienne, ainsi que dans des villes comme Bordeaux, Reims et Lille.",
+   "Les modalités de travail influencent le positionnement tarifaire. Les missions offrent généralement une présence majoritairement en présentiel, bien que certaines proposent deux jours de télétravail hebdomadaire ou un aménagement à négocier. Les durées d'engagement varient entre cinq et dix-huit mois, ce qui permet une certaine stabilité pour les consultants. Les responsabilités étendues, notamment en matière de gouvernance juridique ou de conformité internationale, caractérisent les profils les mieux rémunérés sur ce segment."
+  ],
+  "secours": false,
+  "version": 1
+ },
  "/tjm/due-diligence/": {
   "date": "2026-11-25",
   "n": 9,
@@ -2090,6 +2101,17 @@
   "paragraphes": [
    "Sur la plateforme Mon Consultant Indépendant, les missions de consultant recette et testeur dans le secteur de l'énergie affichent un taux journalier médian de 581 € HT. Huit missions sur dix se situent entre 489 et 630 € HT par jour. Ces prestations concernent principalement des postes de coordinateur de tests IT, de testeur fonctionnel et d'automatisation, ou d'expert en assurance qualité technique. Elles se déploient essentiellement en région bruxelloise.",
    "La majorité de ces missions combine télétravail et présence sur site, avec deux à trois jours de travail à distance par semaine. Les contrats affichent des durées variables, de six mois à deux ans, offrant ainsi une certaine flexibilité aux freelances. Le profil recherché suppose une expertise technique confirmée en testing, avec des compétences spécifiques sur des environnements comme SAP S/4 HANA ou des tests d'API et d'interface utilisateur."
+  ],
+  "secours": false,
+  "version": 1
+ },
+ "/tjm/recrutement/": {
+  "date": "2026-12-21",
+  "n": 5,
+  "paragraphes": [
+   "# TJM freelance recruteur",
+   "Les missions de recrutement en freelance affichent un taux journalier médian de 390 € HT, avec 8 missions sur 10 situées entre 290 et 542 €. Ces postes se concentrent principalement en Île-de-France et touchent des secteurs variés : développement durable, digital et services B2C. Les entreprises recherchent des profils polyvalents, du Talent Acquisition Specialist au Directeur du recrutement, capables de gérer l'ensemble du cycle de recrutement et de fidélisation.",
+   "Le format des missions influence le tarif appliqué. Les engagements longs, généralement de 6 mois, permettent une meilleure stabilité tarifaire. Le présentiel reste dominant, bien que certaines missions offrent une flexibilité avec un à deux jours de télétravail par semaine. La localisation des missions, particulièrement en région parisienne, et l'expertise requise selon le secteur d'activité constituent des variables importantes dans la détermination du TJM proposé aux consultants."
   ],
   "secours": false,
   "version": 1
