@@ -501,6 +501,16 @@
   "secours": false,
   "version": 1
  },
+ "/tjm/compliance/secteur-services-financiers/": {
+  "date": "2026-12-28",
+  "n": 6,
+  "paragraphes": [
+   "Le marché du conseil en compliance dans les services financiers propose un taux journalier médian de 784 € HT. Sur la plateforme Mon Consultant Indépendant, les missions oscillent majoritairement entre 643 et 909 € selon les profils. Les postes recherchés concernent la conformité réglementaire, le droit et la compliance, notamment autour de cadres comme DORA. Les missions s'adressent à des consultants confirmés maîtrisant des outils spécialisés comme Aladdin ou Compliance Workbench.",
+   "Ces interventions se concentrent principalement en région parisienne et durent en moyenne six mois. Le télétravail reste aménageable, bien que certaines missions demandent une présence sur site. La rémunération varie selon la spécialisation technique requise, le niveau d'expertise et la durée d'engagement. Les postes combinant expertise juridique et maîtrise d'outils technologiques complexes structurent l'offre sur ce segment."
+  ],
+  "secours": false,
+  "version": 1
+ },
  "/tjm/comptabilite/": {
   "date": "2026-11-25",
   "n": 97,
