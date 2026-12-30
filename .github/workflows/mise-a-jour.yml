@@ -6,7 +6,7 @@ on:
   workflow_dispatch: {}     # bouton « Run workflow » pour lancer à la main
   push:
     branches: [main]
-    paths: ["build.py", ".github/workflows/**"]
+    paths: ["build.py", "modeles/**", ".github/workflows/**"]
 
 permissions:
   contents: write

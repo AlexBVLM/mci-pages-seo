@@ -37,6 +37,11 @@ TEXTES_FICHIER = "data/textes.json"
 TEXTE_VERSION = 1
 OUT = "site"
 
+# Page destinée aux cabinets de conseil (texte dans modeles/cabinets.html, validé par Alexis le 30/12/2026).
+CHEMIN_CABINETS = "/trouver-consultant-freelance-cabinet-de-conseil/"
+METIERS_CABINETS = ["Gestion de projet - pilotage (PMO)", "AMOA - MOA", "Contrôle de gestion", "Finance d'entreprise",
+                    "Réglementations bancaires", "Conduite du changement", "Stratégie"]
+
 CHAMPS = ["Titre", "Métier (Claude)", "Lieu", "Secteur", "TJM consultant", "Etat",
           "Ne plus diffuser (poste pourvu)", "Télétravail", "Durée",
           "Date / heure de création", "Lien candidats pour postuler"]
@@ -322,7 +327,7 @@ def gabarit(titre, description, chemin, corps, jsonld=None):
 <title>{e(titre)}</title><meta name="description" content="{e(description)}">
 <link rel="canonical" href="{BASE_URL}{chemin}"><style>{CSS}</style>{ld}{PLAUSIBLE}</head>
 <body><header><a href="{SITE_MCI}">Mon Consultant Indépendant</a></header><main>{corps}</main>
-<footer>Mon Consultant Indépendant · chiffres calculés sur les missions publiées sur la plateforme · <a href="{BASE_URL}/">Tous les TJM freelance</a></footer>
+<footer>Mon Consultant Indépendant · chiffres calculés sur les missions publiées sur la plateforme · <a href="{BASE_URL}/">Tous les TJM freelance</a> · <a href="{BASE_URL}{CHEMIN_CABINETS}">Trouver un consultant freelance pour un cabinet de conseil</a></footer>
 </body></html>"""
 
 
@@ -392,6 +397,41 @@ def accueil_html(pages, maj):
                    "/", "".join(corps))
 
 
+def cabinets_html(pages, maj):
+    """Page « Trouver un consultant freelance pour un cabinet de conseil » : TJM recalculés à chaque passage."""
+    with open("modeles/cabinets.html", encoding="utf-8") as f:
+        t = f.read()
+    metiers = {p["metier"]: p for p in pages.values() if p["type"] == "metier"}
+    lignes = []
+    for m in METIERS_CABINETS:
+        p = metiers.get(m)
+        if p:
+            lib = libelle(m)
+            lignes.append(f'<tr><td><a href="{BASE_URL}{p["chemin"]}">{e(lib[:1].upper() + lib[1:])}</a> '
+                          f'<span class="s">{p["n"]} missions</span></td><td class="n">{euros(p["mediane"])}</td>'
+                          f'<td class="n">{euros(p["mediane"] * 1.1)}</td></tr>')
+    faq = t.split("<h2>Questions fréquentes</h2>")[1].split("</section>")[0]
+    questions = re.findall(r"<h3>(.*?)</h3><p>(.*?)</p>", faq, flags=re.S)
+
+    def texte(x):
+        return html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": SITE_MCI + "/#organisation", "name": "Mon Consultant Indépendant",
+         "alternateName": "MCI", "url": SITE_MCI, "legalName": "BVL Management",
+         "description": "Plateforme française de mise en relation entre consultants freelance et cabinets de conseil, ESN et entreprises.",
+         "sameAs": ["https://www.linkedin.com/company/mon-consultant-independant/"]},
+        {"@type": "FAQPage", "url": BASE_URL + CHEMIN_CABINETS, "inLanguage": "fr", "mainEntity": [
+            {"@type": "Question", "name": texte(q), "acceptedAnswer": {"@type": "Answer", "text": texte(a)}}
+            for q, a in questions]}]}
+    tete = (f'<link rel="canonical" href="{BASE_URL}{CHEMIN_CABINETS}">'
+            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>{PLAUSIBLE}')
+    for cle, val in {"LIGNES_TJM": "".join(lignes), "MAJ": maj.strftime("%d/%m/%Y"),
+                     "NB_METIERS": str(len(metiers)), "TETE": tete}.items():
+        t = t.replace("{{" + cle + "}}", val)
+    return t
+
+
 def ecrire(chemin, contenu):
     f = os.path.join(OUT, chemin.strip("/"), "index.html") if chemin.endswith("/") else os.path.join(OUT, chemin.lstrip("/"))
     os.makedirs(os.path.dirname(f), exist_ok=True)
@@ -416,7 +456,8 @@ def main():
     for p in pages.values():
         ecrire(p["chemin"], page_html(p, pages, maj))
     ecrire("/", accueil_html(pages, maj))
-    urls = ["/"] + sorted(pages)
+    ecrire(CHEMIN_CABINETS, cabinets_html(pages, maj))
+    urls = ["/", CHEMIN_CABINETS] + sorted(pages)
     ecrire("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
            + "".join(f"<url><loc>{BASE_URL}{u}</loc><lastmod>{maj.isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     ecrire("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
