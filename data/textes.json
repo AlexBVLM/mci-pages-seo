@@ -1043,6 +1043,16 @@
   "secours": false,
   "version": 1
  },
+ "/tjm/direction-generale/secteur-distribution-et-grande-conso/": {
+  "date": "2026-12-30",
+  "n": 5,
+  "paragraphes": [
+   "Les missions de manager de transition et directeur général dans les secteurs de la distribution et de la grande consommation affichent un taux journalier médian de 799 € HT. Sur la plateforme, huit missions sur dix se situent entre 618 et 1036 € HT par jour. Ces postes de direction couvrent des responsabilités variées : directeur ADV, directeur commercial, directeur de zone ou chef de projet de niveau directorial. Les missions s'adressent principalement aux consultants opérant en Île-de-France, région lilloise et région bordelaise.",
+   "La majorité de ces missions s'étendent sur six mois, certaines se concentrant sur trois mois. Le télétravail reste négociable selon les besoins des entreprises, avec une tendance au télétravail aménageable. Ces engagements de direction générale ou commerciale répondent aux besoins structurels des entreprises du secteur dans des périodes de transition ou de développement stratégique."
+  ],
+  "secours": false,
+  "version": 1
+ },
  "/tjm/direction-generale/secteur-industrie/": {
   "date": "2026-11-25",
   "n": 11,
