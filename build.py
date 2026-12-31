@@ -264,7 +264,7 @@ def ecrire_texte(p):
             with urllib.request.urlopen(req, timeout=90) as r:
                 d = json.load(r)
             t = "".join(c.get("text", "") for c in d.get("content", [])).strip()
-            paras = [x.strip() for x in re.split(r"\n\s*\n", t) if x.strip()]
+            paras = [x.strip() for x in re.split(r"\n\s*\n", t) if x.strip() and not x.lstrip().startswith("#")]
             return paras or None
         except Exception as e:  # nouvel essai, puis texte de secours
             print("Claude :", e, file=sys.stderr)
