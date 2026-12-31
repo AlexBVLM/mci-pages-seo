@@ -39,6 +39,8 @@ OUT = "site"
 
 # Page destinée aux cabinets de conseil (texte dans modeles/cabinets.html, validé par Alexis le 30/12/2026).
 CHEMIN_CABINETS = "/trouver-consultant-freelance-cabinet-de-conseil/"
+# Baromètre annuel : édition figée (chiffres arrêtés au 30/12/2026, validés par Alexis le 31/12/2026).
+CHEMIN_BAROMETRE = "/barometre-tjm-freelance-2026/"
 METIERS_CABINETS = ["Gestion de projet - pilotage (PMO)", "AMOA - MOA", "Contrôle de gestion", "Finance d'entreprise",
                     "Réglementations bancaires", "Conduite du changement", "Stratégie"]
 
@@ -218,7 +220,7 @@ def intitule(p):
 def faits(p):
     l = [f"Page : TJM freelance {intitule(p)}",
          f"Missions analysées (2 dernières années, plateforme Mon Consultant Indépendant) : {p['n']}",
-         f"TJM médian versé au freelance : {round(p['mediane'])} € HT par jour ; 8 missions sur 10 entre {round(p['bas'])} et {round(p['haut'])} €",
+         f"TJM médian maximum proposé par les clients au freelance : {round(p['mediane'])} € HT par jour ; 8 missions sur 10 entre {round(p['bas'])} et {round(p['haut'])} €",
          "Secteurs : " + ", ".join(f"{s} ({n})" for s, n in p["secteurs"]),
          "Villes : " + ", ".join(f"{v} ({n})" for v, n in p["villes"]),
          "Télétravail le plus fréquent : " + ", ".join(f"{t} ({n})" for t, n in p["teletravail"]),
@@ -232,7 +234,7 @@ def texte_secours(p):
     t = p["teletravail"][0][0].lower() if p["teletravail"] else ""
     d = p["durees"][0][0] if p["durees"] else ""
     para = [f"Sur les {p['n']} missions de {intitule(p)} publiées ces deux dernières années sur Mon Consultant Indépendant, "
-            f"le TJM médian versé au freelance atteint {round(p['mediane'])} € HT par jour."]
+            f"le TJM médian proposé au freelance atteint {round(p['mediane'])} € HT par jour."]
     if s:
         para.append(f"Les demandes viennent surtout des secteurs suivants : {s}.")
     if t or d:
@@ -327,7 +329,7 @@ def gabarit(titre, description, chemin, corps, jsonld=None):
 <title>{e(titre)}</title><meta name="description" content="{e(description)}">
 <link rel="canonical" href="{BASE_URL}{chemin}"><style>{CSS}</style>{ld}{PLAUSIBLE}</head>
 <body><header><a href="{SITE_MCI}">Mon Consultant Indépendant</a></header><main>{corps}</main>
-<footer>Mon Consultant Indépendant · chiffres calculés sur les missions publiées sur la plateforme · <a href="{BASE_URL}/">Tous les TJM freelance</a> · <a href="{BASE_URL}{CHEMIN_CABINETS}">Trouver un consultant freelance pour un cabinet de conseil</a></footer>
+<footer>Mon Consultant Indépendant · chiffres calculés sur les missions publiées sur la plateforme · <a href="{BASE_URL}/">Tous les TJM freelance</a> · <a href="{BASE_URL}{CHEMIN_CABINETS}">Trouver un consultant freelance pour un cabinet de conseil</a> · <a href="{BASE_URL}{CHEMIN_BAROMETRE}">Baromètre 2026 des TJM</a></footer>
 </body></html>"""
 
 
@@ -350,7 +352,7 @@ def page_html(p, pages, maj):
              f'<div class="stat"><b>{euros(p["mediane"])}</b><span>TJM médian HT / jour</span></div>',
              f'<div class="stat"><b>{euros(p["bas"])} – {euros(p["haut"])}</b><span>fourchette de 8 missions sur 10</span></div>',
              f'<div class="stat"><b>{p["n"]}</b><span>missions analysées</span></div></div>',
-             f'<p class="note">TJM versé au freelance, hors frais. La médiane est moins sensible aux missions exceptionnelles que la moyenne ({euros(p["moyenne"])}).</p>',
+             f'<p class="note">TJM maximum proposé au freelance par les clients, hors commission de la plateforme. La médiane est moins sensible aux missions exceptionnelles que la moyenne ({euros(p["moyenne"])}).</p>',
              '<h2>Ce que disent ces chiffres</h2>'] + [f"<p>{e(x)}</p>" for x in p["texte"]]
     tab, titre_tab = (p["secteurs"], "Par secteur") if p["type"] != "secteur" else (p["villes"], "Par ville")
     if p["type"] == "ville" and p["secteurs"]:
@@ -397,6 +399,40 @@ def accueil_html(pages, maj):
                    "/", "".join(corps))
 
 
+ORGANISATION = {
+    "@type": "Organization", "@id": SITE_MCI + "/#organisation", "name": "Mon Consultant Indépendant",
+    "alternateName": "MCI", "url": SITE_MCI, "legalName": "BVL Management",
+    "description": "Plateforme française de mise en relation entre consultants freelance et cabinets de conseil, ESN et entreprises.",
+    "sameAs": ["https://www.linkedin.com/company/mon-consultant-independant/"]}
+
+
+def faq_ld(page, chemin):
+    """Données structurées FAQPage, lues dans la partie « Questions fréquentes » de la page."""
+    def texte(x):
+        return html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+    faq = page.split("<h2>Questions fréquentes</h2>")[1].split("</section>")[0]
+    return {"@type": "FAQPage", "url": BASE_URL + chemin, "inLanguage": "fr", "mainEntity": [
+        {"@type": "Question", "name": texte(q), "acceptedAnswer": {"@type": "Answer", "text": texte(a)}}
+        for q, a in re.findall(r"<h3>(.*?)</h3><p>(.*?)</p>", faq, flags=re.S)]}
+
+
+def barometre_html():
+    with open("modeles/barometre-2026.html", encoding="utf-8") as f:
+        t = f.read()
+    ld = {"@context": "https://schema.org", "@graph": [
+        ORGANISATION,
+        {"@type": "Dataset", "name": "Baromètre 2026 des TJM freelance dans le conseil",
+         "description": "TJM maximum proposés par les clients à des consultants freelance, par métier, secteur, zone et "
+                        "rythme de télétravail, d'après 1 393 missions publiées en 2026 sur Mon Consultant Indépendant.",
+         "url": BASE_URL + CHEMIN_BAROMETRE, "inLanguage": "fr", "datePublished": "2026-12-31",
+         "temporalCoverage": "2026-01-01/2026-12-30", "spatialCoverage": "France", "isAccessibleForFree": True,
+         "creator": {"@id": SITE_MCI + "/#organisation"}, "variableMeasured": "TJM médian proposé, en euros HT par jour"},
+        faq_ld(t, CHEMIN_BAROMETRE)]}
+    tete = (f'<link rel="canonical" href="{BASE_URL}{CHEMIN_BAROMETRE}">'
+            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>{PLAUSIBLE}')
+    return t.replace("{{TETE}}", tete)
+
+
 def cabinets_html(pages, maj):
     """Page « Trouver un consultant freelance pour un cabinet de conseil » : TJM recalculés à chaque passage."""
     with open("modeles/cabinets.html", encoding="utf-8") as f:
@@ -409,21 +445,10 @@ def cabinets_html(pages, maj):
             lib = libelle(m)
             lignes.append(f'<tr><td><a href="{BASE_URL}{p["chemin"]}">{e(lib[:1].upper() + lib[1:])}</a> '
                           f'<span class="s">{p["n"]} missions</span></td><td class="n">{euros(p["mediane"])}</td>'
-                          f'<td class="n">{euros(p["mediane"] * 1.1)}</td></tr>')
-    faq = t.split("<h2>Questions fréquentes</h2>")[1].split("</section>")[0]
-    questions = re.findall(r"<h3>(.*?)</h3><p>(.*?)</p>", faq, flags=re.S)
-
-    def texte(x):
-        return html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
-
+                          f'<td class="n">{euros(round(p["mediane"]) * 1.1)}</td></tr>')
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Organization", "@id": SITE_MCI + "/#organisation", "name": "Mon Consultant Indépendant",
-         "alternateName": "MCI", "url": SITE_MCI, "legalName": "BVL Management",
-         "description": "Plateforme française de mise en relation entre consultants freelance et cabinets de conseil, ESN et entreprises.",
-         "sameAs": ["https://www.linkedin.com/company/mon-consultant-independant/"]},
-        {"@type": "FAQPage", "url": BASE_URL + CHEMIN_CABINETS, "inLanguage": "fr", "mainEntity": [
-            {"@type": "Question", "name": texte(q), "acceptedAnswer": {"@type": "Answer", "text": texte(a)}}
-            for q, a in questions]}]}
+        ORGANISATION,
+        faq_ld(t, CHEMIN_CABINETS)]}
     tete = (f'<link rel="canonical" href="{BASE_URL}{CHEMIN_CABINETS}">'
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>{PLAUSIBLE}')
     for cle, val in {"LIGNES_TJM": "".join(lignes), "MAJ": maj.strftime("%d/%m/%Y"),
@@ -457,7 +482,8 @@ def main():
         ecrire(p["chemin"], page_html(p, pages, maj))
     ecrire("/", accueil_html(pages, maj))
     ecrire(CHEMIN_CABINETS, cabinets_html(pages, maj))
-    urls = ["/", CHEMIN_CABINETS] + sorted(pages)
+    ecrire(CHEMIN_BAROMETRE, barometre_html())
+    urls = ["/", CHEMIN_CABINETS, CHEMIN_BAROMETRE] + sorted(pages)
     ecrire("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
            + "".join(f"<url><loc>{BASE_URL}{u}</loc><lastmod>{maj.isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     ecrire("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
